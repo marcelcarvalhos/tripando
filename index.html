@@ -1,0 +1,2021 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Escandinávia · Abril 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0d1b38;--navy2:#162340;--slate:#1e3160;--gold:#c9a84c;--goldd:#e8d49a;
+  --goldp:#fdf7e8;--ice:#e8eff7;--frost:#f3f7fc;--coral:#d96b4e;
+  --dkr:#c0392b;--seb:#1a6ba0;--nog:#2d5a3d;--text:#0d1b38;--muted:#6b7a99;
+  --border:#dde5f0;--white:#fff;--card:#fff;
+  --nh:60px;--bnh:68px;--safe:env(safe-area-inset-bottom,0px);
+  --r:16px;--rs:10px;--sh:0 2px 14px rgba(13,27,56,.09);--shl:0 8px 30px rgba(13,27,56,.17);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{height:100%;overflow:hidden}
+body{font-family:'Outfit',sans-serif;background:#0d1b38;color:var(--text);height:100%;
+  overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+
+/* ── APP SHELL ──────────────────────────────────────── */
+#app{width:100%;height:100vh;height:100dvh;display:flex;flex-direction:column;
+  overflow:hidden;position:relative;background:var(--frost)}
+
+.screens{flex:1;overflow:hidden;position:relative}
+
+.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;background:var(--frost);
+  opacity:0;pointer-events:none;will-change:opacity,transform}
+.screen.active{opacity:1;pointer-events:all}
+
+/* Screen transitions */
+.screen.slide-in{animation:slideIn .28s cubic-bezier(.4,0,.2,1) forwards}
+.screen.slide-out{animation:slideOut .22s ease forwards}
+@keyframes slideIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes slideOut{from{opacity:1;transform:none}to{opacity:0;transform:translateX(-18px)}}
+
+/* ── BOTTOM NAV ─────────────────────────────────────── */
+#bnav{height:calc(var(--bnh) + var(--safe));background:var(--white);
+  border-top:1px solid var(--border);box-shadow:0 -3px 18px rgba(13,27,56,.08);
+  padding-bottom:var(--safe);flex-shrink:0;z-index:100;display:none}
+#bnav.show{display:flex}
+.nav-items{display:flex;align-items:stretch;width:100%;height:var(--bnh)}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;cursor:pointer;border:none;background:none;padding:6px 2px;
+  transition:all .16s ease;position:relative;-webkit-tap-highlight-color:transparent}
+.ni::before{content:'';position:absolute;top:0;left:20%;right:20%;height:2px;
+  background:var(--gold);border-radius:0 0 2px 2px;transform:scaleX(0);transition:transform .2s ease}
+.ni.on::before{transform:scaleX(1)}
+.ni-icon{font-size:21px;line-height:1;transition:transform .16s ease}
+.ni.on .ni-icon{transform:scale(1.18) translateY(-1px)}
+.ni-lbl{font-size:9.5px;font-weight:500;letter-spacing:.2px;color:var(--muted);transition:color .16s}
+.ni.on .ni-lbl{color:var(--gold);font-weight:600}
+
+/* ── PAGE TOPBAR ────────────────────────────────────── */
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);
+  height:var(--nh);display:flex;align-items:center;padding:0 14px;gap:10px;
+  box-shadow:0 1px 12px rgba(0,0,0,.25)}
+.topbar-back{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.15);
+  background:rgba(255,255,255,.07);color:#fff;font-size:16px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:background .15s;-webkit-tap-highlight-color:transparent}
+.topbar-back:active{background:rgba(255,255,255,.18)}
+.topbar-title{flex:1;font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;
+  color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topbar-title em{font-style:italic;color:var(--goldd)}
+.hbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;padding:5px 9px;border-radius:8px;
+  border:1px solid rgba(201,168,76,.35);background:rgba(201,168,76,.09);
+  cursor:pointer;transition:all .16s;-webkit-tap-highlight-color:transparent;flex-shrink:0}
+.hbtn:active{background:rgba(201,168,76,.22);transform:scale(.95)}
+.hbtn-i{font-size:15px;line-height:1}
+.hbtn-l{font-size:8.5px;font-weight:600;color:var(--goldd);letter-spacing:.6px;text-transform:uppercase}
+
+/* ── HOME SCREEN ────────────────────────────────────── */
+#s-home{background:var(--navy);display:flex;flex-direction:column}
+.home-hero{background:var(--navy);position:relative;overflow:hidden;
+  padding:56px 26px 34px;flex-shrink:0}
+.home-hero::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 90% 10%,rgba(201,168,76,.18) 0%,transparent 52%),
+    radial-gradient(ellipse at 10% 90%,rgba(26,107,160,.22) 0%,transparent 48%),
+    radial-gradient(ellipse at 55% 45%,rgba(15,30,61,.25) 0%,transparent 65%)}
+/* Decorative lines */
+.home-hero::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;
+  background-image:repeating-linear-gradient(
+    -45deg,transparent,transparent 60px,rgba(201,168,76,.025) 60px,rgba(201,168,76,.025) 61px);
+}
+.hero-eyebrow{font-size:10px;letter-spacing:3.5px;color:var(--gold);
+  text-transform:uppercase;font-weight:600;margin-bottom:18px;position:relative;z-index:1}
+.home-hero h1{font-family:'Cormorant Garamond',serif;
+  font-size:clamp(40px,11vw,60px);font-weight:400;color:#fff;
+  line-height:1.02;margin-bottom:10px;position:relative;z-index:1}
+.home-hero h1 em{font-style:italic;color:var(--goldd)}
+.hero-sub{font-size:12.5px;color:rgba(255,255,255,.55);
+  position:relative;z-index:1;margin-bottom:28px;line-height:1.5}
+.hero-stats{display:flex;gap:20px;position:relative;z-index:1}
+.hst{border-left:2px solid rgba(201,168,76,.45);padding-left:12px}
+.hst-n{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--goldd);line-height:1}
+.hst-l{font-size:9px;color:rgba(255,255,255,.42);text-transform:uppercase;
+  letter-spacing:1.2px;margin-top:2px}
+
+.home-body{flex:1;background:var(--frost);border-radius:22px 22px 0 0;
+  padding:28px 18px calc(28px + var(--safe));overflow-y:auto;-webkit-overflow-scrolling:touch;
+  display:flex;flex-direction:column;align-items:center;justify-content:center}
+.home-section-lbl{font-size:9.5px;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:24px;text-align:center}
+.home-nav-row{display:flex;align-items:flex-start;justify-content:center;
+  gap:0;width:100%;background:var(--white);
+  border-radius:20px;border:1px solid var(--border);
+  box-shadow:var(--shl);overflow:hidden}
+.hni{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:5px;cursor:pointer;border:none;background:none;padding:20px 4px;
+  transition:all .16s ease;position:relative;-webkit-tap-highlight-color:transparent}
+.hni+.hni{border-left:1px solid var(--border)}
+.hni::before{content:'';position:absolute;top:0;left:15%;right:15%;height:2.5px;
+  background:var(--gold);border-radius:0 0 3px 3px;transform:scaleX(0);transition:transform .2s ease}
+.hni:active::before{transform:scaleX(1)}
+.hni:active{background:var(--frost)}
+.hni-icon{font-size:24px;line-height:1;transition:transform .16s ease}
+.hni:active .hni-icon{transform:scale(1.2) translateY(-2px)}
+.hni-lbl{font-size:10px;font-weight:500;color:var(--muted);letter-spacing:.2px;
+  white-space:nowrap}
+
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--white);border-radius:var(--r);
+  border:1px solid var(--border);padding:18px 15px 16px;
+  cursor:pointer;transition:all .2s ease;display:flex;flex-direction:column;
+  align-items:flex-start;gap:10px;box-shadow:var(--sh);
+  -webkit-tap-highlight-color:transparent;overflow:hidden;position:relative}
+.tile::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:var(--ta,var(--gold));transform:scaleX(0);transform-origin:left;
+  transition:transform .2s ease}
+.tile:active{transform:scale(.96);box-shadow:var(--shl)}
+.tile:active::after{transform:scaleX(1)}
+.tile.wide{grid-column:1/-1}
+
+.ti{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;
+  justify-content:center;font-size:21px;flex-shrink:0}
+.ti.all{background:linear-gradient(135deg,var(--navy),var(--slate))}
+.ti.dk{background:linear-gradient(135deg,#8b1a1a,#c0392b)}
+.ti.se{background:linear-gradient(135deg,#0f4a6e,#1a6ba0)}
+.ti.no{background:linear-gradient(135deg,#1a3d2b,#2d5a3d)}
+.ti.cal{background:linear-gradient(135deg,#8a6520,var(--gold))}
+
+.tile-name{font-size:14px;font-weight:600;color:var(--navy);line-height:1.2}
+.tile-sub{font-size:10.5px;color:var(--muted);font-weight:400;margin-top:1px}
+
+/* ── CONTENT SCREENS ────────────────────────────────── */
+.pg-content{padding:14px 14px calc(14px + var(--bnh) + var(--safe))}
+
+/* Country banner */
+.cbanner{border-radius:var(--r);padding:22px 18px;margin-bottom:14px;
+  color:#fff;position:relative;overflow:hidden}
+.cbanner::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 80% 20%,rgba(255,255,255,.13) 0%,transparent 58%)}
+.cbanner.dk{background:linear-gradient(135deg,#701515,#c0392b)}
+.cbanner.se{background:linear-gradient(135deg,#0c3d5e,#1a6ba0)}
+.cbanner.no{background:linear-gradient(135deg,#162e1f,#2d5a3d)}
+.cbanner.all{background:linear-gradient(135deg,var(--navy),var(--slate))}
+.cb-flag{font-size:30px;margin-bottom:6px;position:relative;z-index:1}
+.cb-name{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;
+  position:relative;z-index:1;line-height:1}
+.cb-sub{font-size:11px;opacity:.72;margin-top:3px;position:relative;z-index:1}
+
+/* Hotel */
+.hcard{background:var(--navy);border-radius:var(--r);padding:16px 16px 14px;
+  margin-bottom:14px;color:#fff;position:relative;overflow:hidden}
+.hcard::after{content:'★★★★';position:absolute;top:14px;right:14px;
+  color:var(--gold);font-size:10px;letter-spacing:2px}
+.hcard-lbl{font-size:8.5px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:5px}
+.hcard h3{font-family:'Cormorant Garamond',serif;font-size:19px;margin-bottom:3px}
+.hcard a{font-size:10.5px;color:var(--gold);text-decoration:none;opacity:.8;
+  display:inline-block;margin-bottom:6px}
+.hcard p{font-size:11.5px;color:rgba(255,255,255,.68);line-height:1.5}
+.hcard-alt{font-size:10.5px;color:var(--goldd);margin-top:7px}
+
+/* Day cards */
+.dcard{background:var(--white);border-radius:var(--r);border:1px solid var(--border);
+  margin-bottom:12px;overflow:hidden;box-shadow:var(--sh)}
+.dh{padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:background .15s}
+.dh:active{background:var(--frost)}
+.dcard.open>.dh{border-bottom:1px solid var(--ice)}
+.dnum{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--ice);
+  font-weight:700;line-height:1;min-width:40px;flex-shrink:0}
+.dinfo{flex:1;min-width:0}
+.dinfo h4{font-size:13.5px;font-weight:600;color:var(--navy);line-height:1.25}
+.dinfo span{font-size:10.5px;color:var(--muted);display:block;margin-top:2px}
+.dbadge{font-size:9.5px;padding:3px 9px;border-radius:20px;
+  border:1px solid var(--ice);color:var(--muted);white-space:nowrap;flex-shrink:0}
+.dchev{font-size:13px;color:var(--muted);transition:transform .22s ease;flex-shrink:0;margin-left:2px}
+.dcard.open .dchev{transform:rotate(180deg)}
+.dbody{padding:4px 16px 18px;display:none}
+.dcard.open .dbody{display:block}
+
+/* ── TIMELINE ───────────────────────────────────────── */
+.timeline{list-style:none;position:relative;padding-top:18px}
+.timeline::before{content:'';position:absolute;left:15px;top:18px;bottom:0;
+  width:1px;background:linear-gradient(to bottom,var(--border),transparent)}
+.timeline-item{display:flex;gap:14px;margin-bottom:16px;position:relative}
+.timeline-dot{width:10px;height:10px;border-radius:50%;background:var(--white);
+  border:2px solid var(--navy);margin-top:4px;flex-shrink:0;position:relative;z-index:1;margin-left:10px}
+.timeline-dot.dining{border-color:var(--coral)}
+.timeline-dot.snack{border-color:var(--gold)}
+.timeline-content{flex:1;min-width:0}
+.timeline-time{font-size:9.5px;color:var(--muted);letter-spacing:.8px;
+  text-transform:uppercase;margin-bottom:1px}
+.timeline-title{font-size:13.5px;font-weight:600;color:var(--navy);
+  line-height:1.3;margin-bottom:2px}
+.timeline-desc{font-size:11.5px;color:var(--muted);line-height:1.55}
+.transit-item{list-style:none!important;padding:0 0 4px 35px}
+.transit-item>div{background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;
+  padding:3px 11px;font-size:11px;color:#6b7280;display:inline-flex;align-items:center;gap:6px}
+.tag{display:inline-block;font-size:9px;padding:2px 7px;border-radius:20px;
+  margin-top:4px;text-transform:uppercase;letter-spacing:.8px;font-weight:600}
+.tag-dining{background:#fdf0ed;color:var(--coral)}
+.tag-snack{background:#fdf7e8;color:#997220}
+.tag-culture{background:var(--ice);color:var(--slate)}
+.tag-nature{background:#ecf5ec;color:var(--nog)}
+.tag-transport{background:#f0edf7;color:#5a3d8e}
+.tag-must{background:#fff3cd;color:#7a4f00;border:1px solid #f5c842;font-weight:700}
+
+/* ── CALENDAR ───────────────────────────────────────── */
+.cal-wrap{padding:20px 16px calc(20px + var(--bnh) + var(--safe))}
+.cal-title{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;
+  color:var(--navy);margin-bottom:4px}
+.cal-hint{font-size:11.5px;color:var(--muted);margin-bottom:20px}
+.cal-month{font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:10px;font-weight:600}
+.wdays{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:6px}
+.wd{text-align:center;font-size:9px;font-weight:700;color:var(--muted);
+  letter-spacing:.5px;text-transform:uppercase;padding:4px 0}
+.cgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:20px}
+.cday{aspect-ratio:1;border-radius:9px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;cursor:pointer;
+  border:1.5px solid transparent;transition:all .17s ease;background:var(--white);
+  -webkit-tap-highlight-color:transparent}
+.cday.empty{background:transparent;cursor:default;border-color:transparent;
+  pointer-events:none}
+.cday.trip{border-color:var(--border)}
+.cday.dk{background:#fff5f5;border-color:rgba(192,57,43,.25)}
+.cday.se{background:#f0f6fc;border-color:rgba(26,107,160,.25)}
+.cday.no{background:#f0f7f2;border-color:rgba(45,90,61,.25)}
+.cday.sel{transform:scale(1.07);box-shadow:0 4px 16px rgba(201,168,76,.3);
+  border-color:var(--gold)!important;background:var(--goldp)!important}
+.cday-n{font-size:14px;font-weight:600;color:var(--navy);line-height:1}
+.cday-d{width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:2px}
+.cday.dk .cday-d{background:var(--dkr)}
+.cday.se .cday-d{background:var(--seb)}
+.cday.no .cday-d{background:var(--nog)}
+.cal-legend{display:flex;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+.cl-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+.cl-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.cal-preview{background:var(--white);border-radius:var(--r);border:1px solid var(--border);
+  padding:18px;box-shadow:var(--sh);animation:fadeUp .22s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.cp-day{font-size:9.5px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:5px}
+.cp-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;
+  color:var(--navy);line-height:1.2;margin-bottom:3px}
+.cp-date{font-size:11.5px;color:var(--muted);margin-bottom:14px}
+.cp-btn{width:100%;padding:11px;background:var(--navy);color:#fff;border:none;
+  border-radius:9px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:500;
+  cursor:pointer;transition:all .16s;-webkit-tap-highlight-color:transparent}
+.cp-btn:active{background:var(--slate);transform:scale(.98)}
+
+/* ── DAY VIEW (from calendar) ───────────────────────── */
+.dv-hero{background:var(--navy);padding:22px 18px 18px;color:#fff;position:relative;overflow:hidden}
+.dv-hero::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 90% 10%,rgba(201,168,76,.15) 0%,transparent 55%)}
+.dv-bignum{font-family:'Cormorant Garamond',serif;font-size:80px;font-weight:700;
+  color:rgba(255,255,255,.08);line-height:1;position:absolute;right:12px;bottom:-4px}
+.dv-badge{font-size:9.5px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:6px;position:relative;z-index:1}
+.dv-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;
+  line-height:1.2;margin-bottom:3px;position:relative;z-index:1}
+.dv-date{font-size:11px;color:rgba(255,255,255,.58);position:relative;z-index:1}
+.dv-body{padding:18px 14px calc(18px + var(--bnh) + var(--safe));background:var(--frost)}
+
+/* ── MODALS ─────────────────────────────────────────── */
+.overlay{position:fixed;inset:0;background:rgba(8,15,32,.62);
+  backdrop-filter:blur(5px);z-index:200;display:flex;align-items:flex-end;
+  opacity:0;pointer-events:none;transition:opacity .22s ease}
+.overlay.show{opacity:1;pointer-events:all}
+.sheet{width:100%;max-height:88vh;background:var(--white);
+  border-radius:20px 20px 0 0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding-bottom:calc(20px + var(--safe));
+  transform:translateY(100%);transition:transform .3s cubic-bezier(.25,1.3,.6,1)}
+.overlay.show .sheet{transform:translateY(0)}
+.sh-handle{width:38px;height:4px;background:#dde3ee;border-radius:2px;margin:13px auto 0}
+.sh-head{display:flex;align-items:center;gap:11px;padding:18px 18px 15px;
+  border-bottom:1px solid var(--border)}
+.sh-icon{font-size:22px}
+.sh-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--navy)}
+.sh-close{margin-left:auto;width:30px;height:30px;border-radius:50%;border:none;
+  background:var(--ice);font-size:15px;cursor:pointer;display:flex;
+  align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+.sh-body{padding:18px}
+
+/* Transport */
+.tleg{background:var(--frost);border-radius:var(--rs);padding:13px 14px;
+  margin-bottom:9px;display:flex;align-items:center;gap:12px}
+.tleg-ico{font-size:20px;flex-shrink:0}
+.tleg-info{flex:1}
+.tleg-route{font-size:13.5px;font-weight:600;color:var(--navy)}
+.tleg-detail{font-size:11px;color:var(--muted);margin-top:1px}
+.tleg-price{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:600;
+  color:var(--gold);text-align:right;flex-shrink:0}
+.ttotal{background:var(--navy);border-radius:var(--rs);padding:13px 14px;
+  display:flex;justify-content:space-between;align-items:center;margin-top:3px}
+.ttotal span{font-size:12.5px;color:rgba(255,255,255,.78)}
+.ttotal strong{font-size:17px;color:var(--goldd);font-family:'Cormorant Garamond',serif}
+.tnote{font-size:11px;color:var(--muted);background:var(--ice);border-radius:8px;
+  padding:10px 13px;margin-top:11px;line-height:1.5}
+
+/* Budget */
+.brow{margin-bottom:15px}
+.brow-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}
+.brow-lbl{font-size:13px;font-weight:500;color:var(--navy)}
+.brow-val{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--navy)}
+.btrack{height:5px;background:var(--ice);border-radius:3px;overflow:hidden}
+.bfill{height:100%;border-radius:3px;transition:width .55s cubic-bezier(.34,1.3,.64,1)}
+.bsub{font-size:10.5px;color:var(--muted);margin-top:3px}
+.btips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.btip{background:var(--frost);border-radius:var(--rs);padding:10px;
+  border:1px solid var(--border)}
+.btip-l{font-size:9.5px;text-transform:uppercase;letter-spacing:1px;
+  color:var(--muted);margin-bottom:3px}
+.btip-v{font-size:11.5px;font-weight:500;color:var(--navy);line-height:1.4}
+.btotal-row{background:var(--navy);border-radius:var(--rs);padding:14px;
+  text-align:center;margin-bottom:18px}
+.btotal-lbl{font-size:9.5px;letter-spacing:2px;text-transform:uppercase;
+  color:rgba(255,255,255,.5);margin-bottom:4px}
+.btotal-num{font-family:'Cormorant Garamond',serif;font-size:36px;
+  color:var(--goldd);font-weight:600}
+
+/* ── RESPONSIVE ─────────────────────────────────────── */
+@media(min-width:480px){
+  .tiles{grid-template-columns:repeat(3,1fr)}
+  .tile.wide{grid-column:auto}
+}
+@media(min-width:768px){
+  body{background:#060e21;display:flex;justify-content:center;align-items:center;
+    height:100vh;height:100dvh}
+  #app{max-width:430px;height:90vh;height:90dvh;border-radius:36px;overflow:hidden;
+    box-shadow:0 25px 80px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06)}
+  .screen{border-radius:0}
+}
+@media(min-width:1024px){
+  #app{height:88vh;height:88dvh}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="screens">
+
+    <!-- ██ HOME ████████████████████████████████████████ -->
+    <div id="s-home" class="screen active">
+      <div class="home-hero">
+        <div class="hero-eyebrow">✦ Roteiro personalizado · 2 viajantes</div>
+        <h1>Escandinávia<br><em>à sua maneira</em></h1>
+        <p class="hero-sub">Dinamarca · Suécia · Noruega<br>5 – 18 de abril de 2026</p>
+        <div class="hero-stats">
+          <div class="hst"><div class="hst-n">13</div><div class="hst-l">Dias</div></div>
+          <div class="hst"><div class="hst-n">3</div><div class="hst-l">Países</div></div>
+          <div class="hst"><div class="hst-n">R$30k</div><div class="hst-l">Orçamento</div></div>
+        </div>
+      </div>
+      <div class="home-body">
+        <div class="home-section-lbl">Navegue usando as opções abaixo</div>
+        <div class="home-nav-row">
+          <button class="hni" onclick="go('all')"><span class="hni-icon">🗺️</span><span class="hni-lbl">Completo</span></button>
+          <button class="hni" onclick="go('dk')"><span class="hni-icon">🇩🇰</span><span class="hni-lbl">Dinamarca</span></button>
+          <button class="hni" onclick="go('se')"><span class="hni-icon">🇸🇪</span><span class="hni-lbl">Suécia</span></button>
+          <button class="hni" onclick="go('no')"><span class="hni-icon">🇳🇴</span><span class="hni-lbl">Noruega</span></button>
+          <button class="hni" onclick="go('cal')"><span class="hni-icon">📅</span><span class="hni-lbl">Calendário</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ██ CONTENT SCREENS (built by JS) ██████████████ -->
+    <div id="s-all" class="screen"></div>
+    <div id="s-dk"  class="screen"></div>
+    <div id="s-se"  class="screen"></div>
+    <div id="s-no"  class="screen"></div>
+    <div id="s-cal" class="screen"></div>
+    <div id="s-day" class="screen"></div>
+
+  </div><!-- /screens -->
+
+  <!-- BOTTOM NAV -->
+  <nav id="bnav">
+    <div class="nav-items">
+      <button class="ni" data-s="all" onclick="go('all')"><span class="ni-icon">🗺️</span><span class="ni-lbl">Completo</span></button>
+      <button class="ni" data-s="dk"  onclick="go('dk')"><span class="ni-icon">🇩🇰</span><span class="ni-lbl">Dinamarca</span></button>
+      <button class="ni" data-s="se"  onclick="go('se')"><span class="ni-icon">🇸🇪</span><span class="ni-lbl">Suécia</span></button>
+      <button class="ni" data-s="no"  onclick="go('no')"><span class="ni-icon">🇳🇴</span><span class="ni-lbl">Noruega</span></button>
+      <button class="ni" data-s="cal" onclick="go('cal')"><span class="ni-icon">📅</span><span class="ni-lbl">Calendário</span></button>
+    </div>
+  </nav>
+</div><!-- /app -->
+
+<!-- ██ MODALS ██████████████████████████████████████████ -->
+<div id="m-transport" class="overlay" onclick="closeModal('transport')">
+  <div class="sheet" onclick="event.stopPropagation()">
+    <div class="sh-handle"></div>
+    <div class="sh-head">
+      <span class="sh-icon">✈️</span>
+      <span class="sh-title">Transportes</span>
+      <button class="sh-close" onclick="closeModal('transport')">✕</button>
+    </div>
+    <div class="sh-body">
+      <div class="tleg"><span class="tleg-ico">🚂</span><div class="tleg-info"><div class="tleg-route">Colônia → Copenhague</div><div class="tleg-detail">Trem direto · ~10h · Saída 5/4 manhã</div></div><div class="tleg-price">€80–120<br><span style="font-size:9.5px;color:var(--muted);font-family:'Outfit'">por pessoa</span></div></div>
+      <div class="tleg"><span class="tleg-ico">🚂</span><div class="tleg-info"><div class="tleg-route">Copenhague → Estocolmo</div><div class="tleg-detail">SJ X2000 · ~5h30 · Saída manhã 10/4</div></div><div class="tleg-price">€50–100<br><span style="font-size:9.5px;color:var(--muted);font-family:'Outfit'">por pessoa</span></div></div>
+      <div class="tleg"><span class="tleg-ico">✈️</span><div class="tleg-info"><div class="tleg-route">Estocolmo → Bergen</div><div class="tleg-detail">Voo low cost · ~1h · SAS ou Norwegian · 14/4</div></div><div class="tleg-price">€60–120<br><span style="font-size:9.5px;color:var(--muted);font-family:'Outfit'">por pessoa</span></div></div>
+      <div class="tleg"><span class="tleg-ico">✈️</span><div class="tleg-info"><div class="tleg-route">Bergen → Amsterdam</div><div class="tleg-detail">KLM direto · ~1h45 · 3–4 voos/dia · 18/4</div></div><div class="tleg-price">€75–150<br><span style="font-size:9.5px;color:var(--muted);font-family:'Outfit'">por pessoa</span></div></div>
+      <div class="tleg"><span class="tleg-ico">🚇</span><div class="tleg-info"><div class="tleg-route">Transportes internos</div><div class="tleg-detail">Metrô, ônibus, barcos, funicular e excursões</div></div><div class="tleg-price">€80–150<br><span style="font-size:9.5px;color:var(--muted);font-family:'Outfit'">por pessoa</span></div></div>
+      <div class="ttotal"><span>Total estimado · 2 pessoas</span><strong>€700–1.280</strong></div>
+      <div class="tnote">💡 <strong>Dica:</strong> Compre passagens Colônia–CPH e CPH–STK com 3–6 meses de antecedência para as melhores tarifas no SJ e DB Navigator.</div>
+    </div>
+  </div>
+</div>
+
+<div id="m-budget" class="overlay" onclick="closeModal('budget')">
+  <div class="sheet" onclick="event.stopPropagation()">
+    <div class="sh-handle"></div>
+    <div class="sh-head">
+      <span class="sh-icon">💰</span>
+      <span class="sh-title">Orçamento</span>
+      <button class="sh-close" onclick="closeModal('budget')">✕</button>
+    </div>
+    <div class="sh-body">
+      <div class="btotal-row">
+        <div class="btotal-lbl">Total estimado · 2 pessoas</div>
+        <div class="btotal-num">R$&thinsp;30.000</div>
+      </div>
+      <div class="brow">
+        <div class="brow-h"><span class="brow-lbl">🏨 Hospedagem</span><span class="brow-val">R$&thinsp;13.500</span></div>
+        <div class="btrack"><div class="bfill" style="width:45%;background:var(--navy)"></div></div>
+        <div class="bsub">~€200–280/noite · 13 noites · casal</div>
+      </div>
+      <div class="brow">
+        <div class="brow-h"><span class="brow-lbl">🍽️ Alimentação</span><span class="brow-val">R$&thinsp;7.500</span></div>
+        <div class="btrack"><div class="bfill" style="width:25%;background:var(--coral)"></div></div>
+        <div class="bsub">Lanche €15–30 · Jantar €60–180 · por casal</div>
+      </div>
+      <div class="brow">
+        <div class="brow-h"><span class="brow-lbl">✈️ Transporte</span><span class="brow-val">R$&thinsp;5.500</span></div>
+        <div class="btrack"><div class="bfill" style="width:18%;background:var(--gold)"></div></div>
+        <div class="bsub">Voos + trens internacionais · 2 pessoas</div>
+      </div>
+      <div class="brow">
+        <div class="brow-h"><span class="brow-lbl">🎫 Passeios & Entradas</span><span class="brow-val">R$&thinsp;3.500</span></div>
+        <div class="btrack"><div class="bfill" style="width:12%;background:var(--nog)"></div></div>
+        <div class="bsub">Norway in a Nutshell ~€320–400 casal incluído</div>
+      </div>
+      <div class="btips">
+        <div class="btip"><div class="btip-l">🏨 Hotéis</div><div class="btip-v">Kong Arthur · Skeppsholmen · Havnekontoret</div></div>
+        <div class="btip"><div class="btip-l">📅 Reserve já</div><div class="btip-v">Cornelius, Lysverket, To Rom og Kjøkken</div></div>
+        <div class="btip"><div class="btip-l">🌡️ Clima abril</div><div class="btip-v">10–15°C, chuva leve — roupa em camadas</div></div>
+        <div class="btip"><div class="btip-l">💳 Moeda</div><div class="btip-v">DKK/SEK/NOK — cartão aceito em todo lugar</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────────
+const DAYS=[
+  {num:1,april:5,country:"dk",title:`Chegada Noturna em Copenhague`,date:`Sábado, 5 de abril · Aterrissagem 22h30`,badge:`Chegada`,body:`<ul class="timeline">
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">22h30 · Aeroporto de Copenhague (CPH)</div>
+              <div class="timeline-title">Desembarque & traslado ao hotel</div>
+              <div class="timeline-desc">Do aeroporto, o <strong>Metrô M2</strong> leva direto ao centro em ~15 min (direção Vanløse — desça em <em>Nørreport</em>, ~40 DKK/pessoa). O Hotel Kong Arthur fica a 5 min a pé da estação. Chegada ao hotel por volta das 23h30.</div>
+              <a href="https://maps.google.com/?q=Copenhagen+Airport+Kastrup" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ Aeroporto CPH</a>
+              <span class="tag tag-transport">Transporte</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚇</span>
+              <span style="font-weight:500;color:#374151;">Metrô M2 → Nørreport</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~11 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~15 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">~23h30 · Opcional</div>
+              <div class="timeline-title">Primeira impressão — Nyhavn à meia-noite</div>
+              <div class="timeline-desc">O hotel fica a 10 min a pé do canal de Nyhavn. Se a energia permitir depois da viagem, uma caminhada rápida até o canal iluminado é uma estreia memorável — sem turistas, reflexos coloridos na água e o ar frio nórdico de abril. Sem pressão: amanhã começa o roteiro de verdade.</div>
+              <a href="https://maps.google.com/?q=Nyhavn,+Copenhagen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ Nyhavn</a>
+              <span class="tag tag-culture">Opcional</span>
+            </div>
+          </li>
+        </ul>`},
+  {num:2,april:6,country:"dk",title:`Nyhavn, Tivoli & Primeira Noite Nórdica`,date:`Domingo, 6 de abril · Primeiro dia completo`,badge:`Chegada à Cidade`,body:`<ul class="timeline">
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">Tarde — após check-in</div>
+              <div class="timeline-title">Passeio pelo Canal de Nyhavn</div>
+              <div class="timeline-desc">O cartão-postal de Copenhague: casas coloridas do séc. XVII, barcos históricos e a primeira sensação do ar nórdico. Caminhe até a Ópera e volte pela margem oposta.</div>
+              <a href="https://maps.google.com/?q=Nyhavn,+Copenhagen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-culture">Cultura</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚶</span>
+              <span style="font-weight:500;color:#374151;">A pé</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>1,5 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~17 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot snack"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">15h–16h30 · Lanche</div>
+              <div class="timeline-title">Apollo Bar & Kantine</div>
+              <div class="timeline-desc">Café e padaria na Blegdamsvej com sanduíches dinamarqueses abertos (smørrebrød), pastéis e café especial. Perfeito para a primeira tarde.</div>
+              <a href="https://maps.google.com/?q=Apollo+Bar+%26+Kantine,+Blegdamsvej+5,+Copenhagen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-snack">Lanche</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚲</span>
+              <span style="font-weight:500;color:#374151;">Bike ou ônibus</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>1,6 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~6–9 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">17h–19h · Tarde</div>
+              <div class="timeline-title">Tivoli Gardens — temporada de primavera</div>
+              <div class="timeline-desc">O parque de diversões mais antigo do mundo (1843) abre a temporada de primavera em abril com jardins floridos e uma atmosfera de conto de fadas. Com sol até as 19h42, dá para aproveitar a luz da tarde entre os canteiros — e ficar até as iluminações acenderem logo após o pôr do sol. Entrada ~€20/pessoa.</div>
+              <a href="https://maps.google.com/?q=Tivoli+Gardens,+Vesterbrogade+3,+Copenhagen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-culture">Passeio</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚶</span>
+              <span style="font-weight:500;color:#374151;">A pé</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>1,4 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~16 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot dining"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">19h30 · Jantar</div>
+              <div class="timeline-title">Kødbyens Fiskebar</div>
+              <div class="timeline-desc">No antigo Matadouro de Copenhague (Vesterbro), este icônico restaurante é referência em frutos do mar. Ostras frescas, lagosta e peixe do dia em ambiente industrial charmoso. Reserve com antecedência.</div>
+              <a href="https://maps.google.com/?q=Kødbyens+Fiskebar,+Flæsketorvet+100,+Copenhagen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-dining">Jantar</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚶</span>
+              <span style="font-weight:500;color:#374151;">A pé — mesmo bairro</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>50 m</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~1 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">21h30+ · Pós-jantar</div>
+              <div class="timeline-title">Volta a pé pelo Meatpacking District (Vesterbro)</div>
+              <div class="timeline-desc">O próprio bairro do jantar se transforma à noite: bares como o Jolene e o ABEN Brewery animam os armazéns industriais. Uma cerveja artesanal dinamarquesa é o encerramento perfeito para o primeiro dia.</div>
+              <a href="https://maps.google.com/?q=Kødbyen,+Vesterbro,+Copenhagen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-culture">Noite</span>
+            </div>
+          </li>
+        </ul>`},
+  {num:3,april:7,country:"dk",title:`Rosenborg, Christianshavn & Canais`,date:`Segunda-feira, 7 de abril`,badge:`Cultura Intensa`,body:`<ul class="timeline">
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">10h–12h30</div>
+              <div class="timeline-title">Castelo de Rosenborg & Torre Redonda (Rundetårn)</div>
+              <div class="timeline-desc">Comece com o Castelo de Rosenborg (séc. XVII) e as joias da coroa dinamarquesa — uma das coleções mais impressionantes da Europa real. A seguir, a apenas 300m, suba a <strong>Torre Redonda</strong>: o observatório em funcionamento mais antigo da Europa (1642), com uma rampa espiral única que sobe 7,5 voltas até a plataforma com vista de 360° sobre os telhados de Copenhague.</div>
+              <a href="https://maps.google.com/?q=Rosenborg+Castle,+Øster+Voldgade+4A,+Copenhagen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ Rosenborg</a>
+              <a href="https://maps.google.com/?q=Rundetårn,+Købmagergade+52A,+Copenhagen" target="_blank" style="display:inline-block;margin-top:6px;margin-left:4px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ Rundetårn</a>
+              <span class="tag tag-must">★ Imperdível</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚲</span>
+              <span style="font-weight:500;color:#374151;">Bike ou ônibus</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>1,7 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~6–9 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">12h–14h30</div>
+              <div class="timeline-title">Bairro de Christianshavn & Igreja do Salvador</div>
+              <div class="timeline-desc">Suba a torre espiral da Igreja do Salvador (185 degraus externos) para uma vista panorâmica incrível. O bairro tem canais charmosos e atmosfera boêmia.</div>
+              <a href="https://maps.google.com/?q=Church+of+Our+Saviour,+Sankt+Annæ+Gade+29,+Copenhagen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-culture">Cultura</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚲</span>
+              <span style="font-weight:500;color:#374151;">Bike ou ônibus</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>2,7 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~10–13 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot snack"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">15h · Lanche</div>
+              <div class="timeline-title">Café no bairro de Christianshavn</div>
+              <div class="timeline-desc">Após subir a torre da Igreja do Salvador, o bairro tem ótimas opções simples: o Café Wilder (Wildersgade 56) serve sanduíches e sopas caseiras por preço justo, ou compre algo numa padaria e sente nas margens do canal. Economize para o jantar.</div>
+              <a href="https://maps.google.com/?q=Christianshavn+Canal,+Copenhagen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ Ver no mapa</a>
+              <span class="tag tag-snack">Lanche</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚲</span>
+              <span style="font-weight:500;color:#374151;">Bike ou ônibus</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>2,3 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~9–11 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">17h–19h · Tarde</div>
+              <div class="timeline-title">Passeio de barco pelos canais — luz dourada de tarde</div>
+              <div class="timeline-desc">Tour de 1h pelos canais de Copenhague: Nyhavn, Palácio de Amalienborg, a Ópera e a Bolsa medieval vistos da água. Às 17h–18h o sol ainda está alto e projeta uma luz dourada lateral sobre as fachadas — a chamada "hora dourada" escandinava, perfeita para fotos. O sol só se põe perto das 19h45.</div>
+              <a href="https://maps.google.com/?q=Canal+Tours+Copenhagen,+Nyhavn+3,+Copenhagen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-nature">Passeio</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚶</span>
+              <span style="font-weight:500;color:#374151;">A pé</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>1,3 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~16 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot dining"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">19h30 · Jantar</div>
+              <div class="timeline-title">Høst</div>
+              <div class="timeline-desc">Restaurante nova-nórdico premiado internacionalmente pelo design. Ingredientes sazonais locais, apresentação impecável e ambiente rústico-moderno. Um dos jantares mais memoráveis da cidade.</div>
+              <a href="https://maps.google.com/?q=Høst+Restaurant,+Nørre+Farimagsgade+41,+Copenhagen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-dining">Jantar</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚶</span>
+              <span style="font-weight:500;color:#374151;">A pé</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>0,6 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~6 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">21h30+ · Pós-jantar</div>
+              <div class="timeline-title">Nyhavn à noite + Ruby Cocktail Bar</div>
+              <div class="timeline-desc">Passeio pelo Nyhavn iluminado — completamente diferente do dia, com reflexos coloridos na água e atmosfera romântica. Encerre na Ruby (Nybrogade 10), um dos melhores bares de coquetéis da Escandinávia, instalado numa casa de 1740 à beira do canal.</div>
+              <a href="https://maps.google.com/?q=Ruby+Copenhagen,+Nybrogade+10,+Copenhagen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-culture">Noite</span>
+            </div>
+          </li>
+        </ul>`},
+  {num:4,april:8,country:"dk",title:`Christiansborg, Glyptotek & Strøget`,date:`Terça-feira, 8 de abril`,badge:`Palácios & Arte`,body:`<ul class="timeline">
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">10h–12h30</div>
+              <div class="timeline-title">Palácio de Christiansborg & Torre gratuita</div>
+              <div class="timeline-desc">O coração político da Dinamarca: abriga o Parlamento, o Supremo Tribunal e a residência do Primeiro-Ministro. Visite os <strong>Salões de Recepção Reais</strong> com as tapeçarias da Rainha e a Sala do Trono. A <strong>Torre de Christiansborg</strong> é gratuita e oferece a melhor vista panorâmica de Copenhague — 106m, 360°, sem filas longas.</div>
+              <a href="https://maps.google.com/?q=Christiansborg+Palace,+Prins+Jørgens+Gård+1,+Copenhagen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ Ver no mapa</a>
+              <span class="tag tag-must">★ Imperdível</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚲</span>
+              <span style="font-weight:500;color:#374151;">Bike ou ônibus</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>1,6 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~6–9 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">12h30–15h</div>
+              <div class="timeline-title">Ny Carlsberg Glyptotek</div>
+              <div class="timeline-desc">Museu de arte com acervo egípcio, greco-romano e coleção de impressionistas franceses. O jardim de inverno no centro do museu é deslumbrante.</div>
+              <a href="https://maps.google.com/?q=Ny+Carlsberg+Glyptotek,+Dantes+Plads+7,+Copenhagen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-culture">Cultura</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚶</span>
+              <span style="font-weight:500;color:#374151;">A pé</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>1,4 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~16 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot snack"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">15h · Lanche</div>
+              <div class="timeline-title">Café do Glyptotek — jardim de inverno</div>
+              <div class="timeline-desc">O café dentro do próprio museu fica embaixo da cúpula de vidro do jardim de inverno — um dos ambientes mais bonitos para um café em toda a cidade. Sopas, tortas e chás por preço razoável. Sem deslocamento extra.</div>
+              <a href="https://maps.google.com/?q=Ny+Carlsberg+Glyptotek,+Dantes+Plads+7,+Copenhagen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ Ver no mapa</a>
+              <span class="tag tag-snack">Lanche</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚶</span>
+              <span style="font-weight:500;color:#374151;">A pé — mesma praça</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>150 m</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~2 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">15h30–18h · Tarde</div>
+              <div class="timeline-title">Torvehallerne & Strøget</div>
+              <div class="timeline-desc">O <strong>Torvehallerne</strong> é o melhor mercado coberto da cidade — produtores locais, queijos, conservas nórdicas e flores. Em seguida, a <strong>Strøget</strong>: 1,8km de rua pedestre ligando a Câmara Municipal à Praça Kongens Nytorv, com músicos de rua e edifícios históricos. A luz de tarde em abril é dourada e fotogênica.</div>
+              <a href="https://maps.google.com/?q=Torvehallerne,+Frederiksborggade+21,+Copenhagen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ Torvehallerne</a>
+              <a href="https://maps.google.com/?q=Strøget,+Copenhagen" target="_blank" style="display:inline-block;margin-top:6px;margin-left:4px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ Strøget</a>
+              <span class="tag tag-culture">Passeio</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚲</span>
+              <span style="font-weight:500;color:#374151;">Bike ou ônibus</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>1,6 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~6–9 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot dining"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">19h · Jantar</div>
+              <div class="timeline-title">Iluka</div>
+              <div class="timeline-desc">Do chef australiano Beau Clugston (ex-Noma): frutos do mar dinamarqueses em preparações simples e brilhantes. Lagostins assados, peixe inteiro, vinhos naturais. Intimista e sem pretensão.</div>
+              <a href="https://maps.google.com/?q=Iluka+Copenhagen,+Classensgade+23,+Copenhagen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-dining">Jantar</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚌</span>
+              <span style="font-weight:500;color:#374151;">Ônibus</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>3,3 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~13–14 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">21h+ · Pós-jantar</div>
+              <div class="timeline-title">Mikkeller Bar (Vesterbro)</div>
+              <div class="timeline-desc">A cervejaria artesanal mais famosa da Dinamarca tem um bar em Vesterbro com mais de 20 torneiras rotativas. Ambiente descontraído, clientela local e uma seleção de cervejas que varia das mais acessíveis às mais experimentais. Uma das melhores cervejarias independentes do mundo.</div>
+              <a href="https://maps.google.com/?q=Mikkeller+Bar,+Viktoriagade+8B,+Copenhagen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-culture">Noite</span>
+            </div>
+          </li>
+        </ul>`},
+  {num:5,april:9,country:"dk",title:`Amalienborg, Kastellet & Christiania`,date:`Quarta-feira, 9 de abril · Último dia em Copenhague`,badge:`Dia Variado`,body:`<ul class="timeline">
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">10h–12h30</div>
+              <div class="timeline-title">Amalienborg → Kastellet → A Pequena Sereia</div>
+              <div class="timeline-desc">O circuito imperdível do norte de Copenhague, tudo a pé: comece no <strong>Palácio de Amalienborg</strong> (troca da guarda ao meio-dia — chegue às 11h45). Caminhe 10 min pelo Langelinie até o <strong>Kastellet</strong> — fortaleza estrelar do séc. XVII com fosso, bastião e moinho de vento, entrada gratuita, um dos espaços verdes mais fotogênicos da cidade. De lá, 5 min a pé até <strong>A Pequena Sereia</strong>, o símbolo de Copenhague.</div>
+              <a href="https://maps.google.com/?q=Amalienborg+Palace,+Copenhagen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ Amalienborg</a>
+              <a href="https://maps.google.com/?q=Kastellet,+Copenhagen" target="_blank" style="display:inline-block;margin-top:6px;margin-left:4px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ Kastellet</a>
+              <a href="https://maps.google.com/?q=The+Little+Mermaid,+Langelinie,+Copenhagen" target="_blank" style="display:inline-block;margin-top:6px;margin-left:4px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ Sereia</a>
+              <span class="tag tag-must">★ Imperdível</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚶</span>
+              <span style="font-weight:500;color:#374151;">A pé</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>1,2 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~14 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">12h–14h30</div>
+              <div class="timeline-title">Freetown Christiania</div>
+              <div class="timeline-desc">A famosa cidade livre anarquista fundada em 1971. Arte de rua, arquitetura alternativa e lojas artesanais. Um capítulo único da identidade de Copenhague.</div>
+              <a href="https://maps.google.com/?q=Freetown+Christiania,+Copenhagen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-culture">Cultura</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚌</span>
+              <span style="font-weight:500;color:#374151;">Ônibus</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>3,7 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~14–16 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot snack"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">15h · Lanche</div>
+              <div class="timeline-title">Lanche no Jardim do Rei (Kongens Have)</div>
+              <div class="timeline-desc">Compre algo simples numa padaria na Gothersgade — há várias no caminho — e lance no jardim entre as tulipas de abril. Descanso ao sol antes do jantar e da partida amanhã de manhã para Estocolmo.</div>
+              <a href="https://maps.google.com/?q=Kongens+Have,+Copenhagen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ Ver no mapa</a>
+              <span class="tag tag-snack">Lanche</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚌</span>
+              <span style="font-weight:500;color:#374151;">Ônibus</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>1,8 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~7–10 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">17h–19h · Tarde</div>
+              <div class="timeline-title">Jardim do Rei (Kongens Have) — flores de primavera</div>
+              <div class="timeline-desc">Em abril os canteiros do jardim em torno do Castelo de Rosenborg explodem em tulipas e narcisas. Com sol até quase as 20h, esta é uma tarde de pura luz escandinava de primavera — casais dinamarqueses e famílias com piqueniques, a cidade no seu melhor humor sazonal.</div>
+              <a href="https://maps.google.com/?q=Kongens+Have,+Copenhagen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-nature">Passeio</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚶</span>
+              <span style="font-weight:500;color:#374151;">A pé</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>0,9 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~10 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot dining"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">19h30 · Jantar</div>
+              <div class="timeline-title">Marv & Ben</div>
+              <div class="timeline-desc">Nova cozinha nórdica com vinhos orgânicos e bidinâmicos. Ambiente de gastro-pub relaxado no centro histórico. Ingredientes do próprio jardim, apresentação artística sem formalidade.</div>
+              <a href="https://maps.google.com/?q=Marv+%26+Ben,+Snaregade+4,+Copenhagen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-dining">Jantar</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚲</span>
+              <span style="font-weight:500;color:#374151;">Bike ou ônibus</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>1,7 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~6–10 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">21h30+ · Pós-jantar</div>
+              <div class="timeline-title">Loppen (Christiania) — se houver show</div>
+              <div class="timeline-desc">O lendário clube de Christiania fica animado à noite com bonfires nas ruas e, frequentemente, shows ao vivo no palco ao ar livre de Nemoland. Verifique a programação em loppen.dk — é uma das experiências noturnas mais únicas da Escandinávia.</div>
+              <a href="https://maps.google.com/?q=Loppen,+Sydområdet+4B,+Copenhagen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-culture">Noite</span>
+            </div>
+          </li>
+        </ul>`},
+  {num:6,april:10,country:"se",title:`Chegada & Gamla Stan — A Cidade Velha`,date:`Quinta-feira, 10 de abril · Chegada de trem`,badge:`Chegada`,body:`<ul class="timeline">
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">10h–12h30</div>
+              <div class="timeline-title">Museu Vasa</div>
+              <div class="timeline-desc">O navio de guerra do séc. XVII recuperado do fundo do mar, praticamente intacto. Um dos museus mais visitados do mundo e absolutamente impressionante. Reserve ingresso online.</div>
+              <a href="https://maps.google.com/?q=Vasa+Museum,+Galärvarvsvägen+14,+Stockholm" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-culture">Museu</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚶</span>
+              <span style="font-weight:500;color:#374151;">A pé</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>0,8 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~9 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">12h30–14h30</div>
+              <div class="timeline-title">Skansen — Museu ao Ar Livre</div>
+              <div class="timeline-desc">O museu ao ar livre mais antigo do mundo (1891): casas históricas suecas, animais nórdicos (alces, ursos, lobos) e demonstrações de artesanato tradicional. Ideal para caminhar em abril, quando a primavera começa.</div>
+              <a href="https://maps.google.com/?q=Skansen,+Djurgårdsslätten+49,+Stockholm" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-nature">Natureza</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚶</span>
+              <span style="font-weight:500;color:#374151;">A pé</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>0,5 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~5 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot snack"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">15h · Lanche</div>
+              <div class="timeline-title">Rosendals Trädgård</div>
+              <div class="timeline-desc">Jardim bidinâmico em Djurgården com café e padaria artesanal. Em abril, os tulipas e narcisas começam a florescer. Pão recém-assado, sopas e tortas servidos em estufa histórica.</div>
+              <a href="https://maps.google.com/?q=Rosendals+Trädgård,+Rosendalsterrassen+12,+Stockholm" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-snack">Lanche</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚌</span>
+              <span style="font-weight:500;color:#374151;">Ônibus / Djurgårdslinjen</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>2,2 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~8–11 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">17h–19h · Tarde</div>
+              <div class="timeline-title">Rooftop Le Hibou — aperitivo com pôr do sol</div>
+              <div class="timeline-desc">Um dos melhores rooftop bars de Estocolmo, no Bank Hotel. Com sol até as 19h30, chegue às 17h–17h30 para pegar a luz dourada da tarde sobre a cidade e ficar até o pôr do sol real acontecer por volta das 19h25. É uma das transições dia/noite mais bonitas de toda a viagem — vista panorâmica do centro enquanto a cidade gradualmente acende suas luzes.</div>
+              <a href="https://maps.google.com/?q=Le+Hibou+Bar,+Arsenalsgatan+6,+Stockholm" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-culture">Passeio</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚶</span>
+              <span style="font-weight:500;color:#374151;">A pé — mesma quadra</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>135 m</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~2 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot dining"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">19h30 · Jantar</div>
+              <div class="timeline-title">Operakällaren Bakfickan</div>
+              <div class="timeline-desc">A "gaveta dos fundos" do lendário Operakällaren: mesmas matérias-primas de excelência, mas menu mais acessível e ambiente mais casual. Frutos do mar suecos, pratos clássicos revisitados. Vista para o Palácio Real.</div>
+              <a href="https://maps.google.com/?q=Bakfickan+Stockholm,+Karl+XII:s+torg,+Stockholm" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-dining">Jantar</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚶</span>
+              <span style="font-weight:500;color:#374151;">A pé — mesmo edifício</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>0 m</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~1 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">21h30+ · Pós-jantar</div>
+              <div class="timeline-title">Café Opera — clube histórico à beira do Palácio</div>
+              <div class="timeline-desc">O clube mais elegante de Estocolmo funciona dentro de um palácio do séc. XIX com teto abobadado e lustres de cristal — e mesmo assim tem música ao vivo e ambiente animado. Uma mistura surpreendente de sofisticação histórica e vida noturna genuína.</div>
+              <a href="https://maps.google.com/?q=Café+Opera,+Karl+XII:s+torg,+Stockholm" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-culture">Noite</span>
+            </div>
+          </li>
+        </ul>`},
+  {num:7,april:11,country:"se",title:`Museus de Classe Mundial`,date:`Sexta-feira, 11 de abril`,badge:`Cultura`,body:`<ul class="timeline">
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">10h–12h30</div>
+              <div class="timeline-title">Fotografiska Museum</div>
+              <div class="timeline-desc">Um dos maiores museus de fotografia do mundo, instalado num alfândega do séc. XIX. Exposições temporárias de nível internacional. O café no topo tem uma das melhores vistas de Estocolmo.</div>
+              <a href="https://maps.google.com/?q=Fotografiska,+Stadsgårdshamnen+22,+Stockholm" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-culture">Museu</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚶</span>
+              <span style="font-weight:500;color:#374151;">A pé</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>0,6 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~7 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">12h30–14h30</div>
+              <div class="timeline-title">Bairro de Södermalm</div>
+              <div class="timeline-desc">O bairro mais criativo e autêntico de Estocolmo: Götgatan (rua principal), lojas de design escandinavo, livrarias e cafés escondidos. Suba à colina Monteliusvägen para a vista panorâmica.</div>
+              <a href="https://maps.google.com/?q=Södermalm,+Stockholm" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-culture">Arquitetura</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚶</span>
+              <span style="font-weight:500;color:#374151;">A pé</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>56 m</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~1 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot snack"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">15h · Lanche</div>
+              <div class="timeline-title">Drop Coffee (Wollmar Yxkullsgatan)</div>
+              <div class="timeline-desc">Uma das melhores torrefações de café especialidade da Suécia. Kanelbullar frescos e bolos de cardamomo. O lugar preferido dos moradores de Södermalm.</div>
+              <a href="https://maps.google.com/?q=Drop+Coffee,+Wollmar+Yxkullsgatan+10,+Stockholm" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-snack">Lanche</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚶</span>
+              <span style="font-weight:500;color:#374151;">A pé</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>0,8 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~9 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">17h–19h · Tarde</div>
+              <div class="timeline-title">Himlen Rooftop Bar — 26º andar, pôr do sol sobre Södermalm</div>
+              <div class="timeline-desc">O bar mais alto de Södermalm, com vista 360° sobre Estocolmo e o arquipélago. No dia 11 de abril o sol se põe às 19h43 — cheguem às 18h30 para acompanhar o pôr do sol real do alto, com a luz laranja varrendo os 14 canais e ilhas da cidade. Um dos melhores momentos visuais de toda a viagem.</div>
+              <a href="https://maps.google.com/?q=Himlen+Bar,+Götgatan+78,+Stockholm" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-culture">Passeio</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚇</span>
+              <span style="font-weight:500;color:#374151;">Metrô (linha verde T14)</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>3,9 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~15–18 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot dining"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">19h30 · Jantar</div>
+              <div class="timeline-title">Bistro Bestick (Vasastan)</div>
+              <div class="timeline-desc">Bistrô nórdico intimista com menu à la carte: lombo sueco, trufas, frutos do mar do arquipélago. Ambiente acolhedor com apenas 15 mesas. Eleito pelos moradores como o jantar perfeito em Estocolmo.</div>
+              <a href="https://maps.google.com/?q=Bistro+Bestick,+Upplandsgatan+8,+Stockholm" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-dining">Jantar</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚶</span>
+              <span style="font-weight:500;color:#374151;">A pé</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>280 m</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~3 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">21h30+ · Pós-jantar</div>
+              <div class="timeline-title">Röda Huset — um dos 50 melhores bares do mundo</div>
+              <div class="timeline-desc">Classificado em 31º lugar no World's 50 Best Bars, este bar de Hampus Thunholm (bicampeão sueco de bartenders) usa apenas ingredientes sustentáveis e suecos. Coquetéis que parecem obras de arte — uma experiência que rivalizará com qualquer restaurante Michelin da viagem.</div>
+              <a href="https://maps.google.com/?q=Röda+Huset,+Tegnérgatan+13,+Stockholm" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-culture">Noite</span>
+            </div>
+          </li>
+        </ul>`},
+  {num:8,april:12,country:"se",title:`Södermalm, Fotografiska & Vista da Cidade`,date:`Sábado, 12 de abril`,badge:`Arte & Bairro`,body:`<ul class="timeline">
+          <li class="timeline-item">
+            <div class="timeline-dot nature"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">10h–11h30</div>
+              <div class="timeline-title">Câmara Municipal de Estocolmo (Stadshuset)</div>
+              <div class="timeline-desc">O símbolo de Estocolmo desde 1923. Tours guiados obrigatórios de 45 min (a cada hora a partir das 10h — reserve em stadshuset.stockholm). Veja o <strong>Blue Hall</strong>, palco do banquete do Nobel em dezembro, e o <strong>Golden Hall</strong>, coberto de 18 milhões de mosaicos dourados. A torre de 106m tem vista 360° sobre o Lago Mälaren.</div>
+              <a href="https://maps.google.com/?q=Stockholm+City+Hall,+Hantverkargatan+1,+Stockholm" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ Ver no mapa</a>
+              <span class="tag tag-must">★ Imperdível</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚶</span>
+              <span style="font-weight:500;color:#374151;">A pé + metrô</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>2,5 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~15 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">13h–16h</div>
+              <div class="timeline-title">Passeio de barco no Arquipélago</div>
+              <div class="timeline-desc">Em abril, as excursões de barco pelo arquipélago (30.000 ilhas!) começam a funcionar. Tomam Waxholmsbolaget — o barco público — até Vaxholm (1h) para ver o forte histórico e a vila de pescadores.</div>
+              <a href="https://maps.google.com/?q=Waxholmsbolaget,+Strömkajen,+Stockholm" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-nature">Natureza</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚶</span>
+              <span style="font-weight:500;color:#374151;">A pé</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>1,1 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~13 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot snack"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">15h · Lanche (após retorno)</div>
+              <div class="timeline-title">Café no Moderna Museet (Skeppsholmen)</div>
+              <div class="timeline-desc">Visite o Moderna Museet — acervo com Picasso, Dalí, Warhol e os grandes escandinavos — e encerre no café do museu com uma torta e vista para o canal.</div>
+              <a href="https://maps.google.com/?q=Moderna+Museet,+Exercisplan+4,+Stockholm" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-snack">Lanche</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚌</span>
+              <span style="font-weight:500;color:#374151;">Ônibus (linha 65)</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>2,4 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~9–12 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">17h–19h · Tarde</div>
+              <div class="timeline-title">Lucy's Flower Shop — o único speakeasy de Estocolmo</div>
+              <div class="timeline-desc">Atrás de uma porta oculta dentro de uma floricultura abandonada, este bar secreto funciona a partir das 17h. Capacidade limitada, coquetéis extraordinários e atmosfera de clube dos anos 1920. É o tipo de lugar que vocês vão contar para os amigos — chegue antes das 18h para garantir mesa, já que não aceita reservas.</div>
+              <a href="https://maps.google.com/?q=Lucy%27s+Flower+Shop,+Luntmakargatan+16,+Stockholm" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-culture">Passeio</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚶</span>
+              <span style="font-weight:500;color:#374151;">A pé</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>2,0 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~22 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot dining"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">19h30 · Jantar</div>
+              <div class="timeline-title">Mälardrottningen (Barco-Restaurante)</div>
+              <div class="timeline-desc">Jantar no restaurante do lendário barco-hotel Mälardrottningen, fundeado junto à Riddarholmen. Frutos do mar, carne sueca e vistas noturnas do Palácio Real. Uma experiência única.</div>
+              <a href="https://maps.google.com/?q=Mälardrottningen,+Riddarholmen,+Stockholm" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-dining">Jantar</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚶</span>
+              <span style="font-weight:500;color:#374151;">A pé — mesma ilha</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>0 m</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~1 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">21h30+ · Pós-jantar</div>
+              <div class="timeline-title">Riddarholmen à noite — a ilha mais silenciosa de Estocolmo</div>
+              <div class="timeline-desc">A menor ilha da cidade, sem carros e praticamente deserta depois das 21h, com a Igreja de Riddarholmen iluminada e o reflexo das luzes nos canais. Uma das vistas noturnas mais intimistas e belas de toda a viagem — o encerramento perfeito antes da partida para Bergen.</div>
+              <a href="https://maps.google.com/?q=Riddarholmen,+Stockholm" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-nature">Noite</span>
+            </div>
+          </li>
+        </ul>`},
+  {num:9,april:13,country:"se",title:`Câmara Municipal, Arquipélago & Moderna Museet`,date:`Domingo, 13 de abril`,badge:`Natureza & Arte`,body:`<ul class="timeline">
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">Tarde — após check-in</div>
+              <div class="timeline-title">Bryggen & Museu Hanseático</div>
+              <div class="timeline-desc">A fileira de casas de madeira do séc. XIV, Patrimônio UNESCO desde 1979. Não fique só nas fachadas: entre no <strong>Museu Hanseático</strong> (dentro de Bryggen) para ver os quartos dos mercadores, a sala de reuniões da Liga e as camas de beliche minúsculas — é o que transforma Bryggen de cenário fotogênico em experiência histórica real. Depois explore os becos internos com galerias e ateliês.</div>
+              <a href="https://maps.google.com/?q=Bryggen,+Bergen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ Bryggen</a>
+              <a href="https://maps.google.com/?q=Hanseatic+Museum+Bergen,+Finnegårdsgaten+1A,+Bergen" target="_blank" style="display:inline-block;margin-top:6px;margin-left:4px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ Museu Hanseático</a>
+              <span class="tag tag-must">★ Imperdível</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚶</span>
+              <span style="font-weight:500;color:#374151;">A pé</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>0,4 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~5 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot snack"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">15h · Lanche</div>
+              <div class="timeline-title">Fisketorget (Mercado de Peixe)</div>
+              <div class="timeline-desc">O lendário mercado de peixes à beira do porto. Prove camarões frescos noruegueses, salmão defumado e cangrejos — comidos na hora, em pé, como um verdadeiro norueguês.</div>
+              <a href="https://maps.google.com/?q=Fisketorget,+Torget,+Bergen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-snack">Lanche</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚶</span>
+              <span style="font-weight:500;color:#374151;">A pé</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>0,4 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~5 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">17h–19h · Tarde</div>
+              <div class="timeline-title">Bryggen com luz de tarde — a hora dourada do porto</div>
+              <div class="timeline-desc">Em Bergen o sol só se põe perto das 20h15 — às 17h–19h as fachadas coloridas de Bryggen recebem a luz lateral dourada da tarde, que é a melhor para fotografar. Explore os becos internos entre as casas hanseáticas: galerias de arte, ateliês e lojas de artesanato ainda em funcionamento com toda a luz natural do entardecer.</div>
+              <a href="https://maps.google.com/?q=Bryggen,+Bergen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-culture">Passeio</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚶</span>
+              <span style="font-weight:500;color:#374151;">A pé</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>1,0 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~11 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot dining"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">19h30 · Jantar</div>
+              <div class="timeline-title">Lysverket</div>
+              <div class="timeline-desc">Dentro do KODE (museu de arte de Bergen), o chef Christopher Haatuft cria uma cozinha nórdica contemporânea surpreendente — inspirada nos países nórdicos e na Ásia. Um dos melhores restaurantes da Noruega.</div>
+              <a href="https://maps.google.com/?q=Lysverket,+Rasmus+Meyers+allé+9,+Bergen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-dining">Jantar</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚶</span>
+              <span style="font-weight:500;color:#374151;">A pé</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>1,0 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~11 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">21h30+ · Pós-jantar</div>
+              <div class="timeline-title">Baklommen Bar (dentro de Bryggen)</div>
+              <div class="timeline-desc">Escondido nos edifícios históricos de Bryggen, este bar de coquetéis tem paredes de madeira inclinadas (o piso é tão irregular que você se sente tonto antes do primeiro drinque!). Atmosfera medieval, cadeiras de couro baixas e o melhor lugar para celebrar a chegada à Noruega.</div>
+              <a href="https://maps.google.com/?q=Baklommen+Bar,+Enhjørningsgården+29,+Bergen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-culture">Noite</span>
+            </div>
+          </li>
+        </ul>`},
+  {num:10,april:14,country:"no",title:`Chegada & Bryggen — UNESCO na porta`,date:`Segunda-feira, 14 de abril · Chegada por voo`,badge:`Chegada`,body:`<ul class="timeline">
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">Tarde — após check-in</div>
+              <div class="timeline-title">Passeio por Bryggen</div>
+              <div class="timeline-desc">A fileira de casas de madeira coloridas do século XIV, antiga sede da Liga Hanseática. Hoje abriga galerias, artesanatos e cafés. Patrimônio UNESCO desde 1979.</div>
+              <a href="https://maps.google.com/?q=Bryggen,+Bergen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-culture">Cultura</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚶</span>
+              <span style="font-weight:500;color:#374151;">A pé</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>0,4 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~5 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot snack"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">15h · Lanche</div>
+              <div class="timeline-title">Fisketorget (Mercado de Peixe)</div>
+              <div class="timeline-desc">O lendário mercado de peixes à beira do porto. Prove camarões frescos noruegueses, salmão defumado e cangrejos — comidos na hora, em pé, como um verdadeiro norueguês.</div>
+              <a href="https://maps.google.com/?q=Fisketorget,+Torget,+Bergen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-snack">Lanche</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚶</span>
+              <span style="font-weight:500;color:#374151;">A pé</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>0,4 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~5 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">17h–19h · Tarde</div>
+              <div class="timeline-title">Bryggen com luz de tarde — a hora dourada do porto</div>
+              <div class="timeline-desc">Em Bergen o sol só se põe perto das 20h15 — às 17h–19h as fachadas coloridas de Bryggen recebem a luz lateral dourada da tarde, que é a melhor para fotografar. Explore os becos internos entre as casas hanseáticas: galerias de arte, ateliês e lojas de artesanato ainda em funcionamento com toda a luz natural do entardecer.</div>
+              <a href="https://maps.google.com/?q=Bryggen,+Bergen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-culture">Passeio</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚶</span>
+              <span style="font-weight:500;color:#374151;">A pé</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>1,0 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~11 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot dining"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">19h30 · Jantar</div>
+              <div class="timeline-title">Lysverket</div>
+              <div class="timeline-desc">Dentro do KODE (museu de arte de Bergen), o chef Christopher Haatuft cria uma cozinha nórdica contemporânea surpreendente — inspirada nos países nórdicos e na Ásia. Um dos melhores restaurantes da Noruega.</div>
+              <a href="https://maps.google.com/?q=Lysverket,+Rasmus+Meyers+allé+9,+Bergen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-dining">Jantar</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚶</span>
+              <span style="font-weight:500;color:#374151;">A pé</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>1,0 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~11 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">21h30+ · Pós-jantar</div>
+              <div class="timeline-title">Baklommen Bar (dentro de Bryggen)</div>
+              <div class="timeline-desc">Escondido nos edifícios históricos de Bryggen, este bar de coquetéis tem paredes de madeira inclinadas (o piso é tão irregular que você se sente tonto antes do primeiro drinque!). Atmosfera medieval, cadeiras de couro baixas e o melhor lugar para celebrar a chegada à Noruega.</div>
+              <a href="https://maps.google.com/?q=Baklommen+Bar,+Enhjørningsgården+29,+Bergen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-culture">Noite</span>
+            </div>
+          </li>
+        </ul>`},
+  {num:11,april:15,country:"no",title:`Fløyen, KODE, Rosenkrantz & Cornelius`,date:`Terça-feira, 15 de abril`,badge:`Dia Completo`,body:`<ul class="timeline">
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">10h–13h</div>
+              <div class="timeline-title">Funicular Fløibanen + Trilha nos Cumes</div>
+              <div class="timeline-desc">Suba de funicular ao Monte Fløyen (320m) e caminhe pelos trilhos com vistas espetaculares de Bergen, dos fiordes e dos sete montes que cercam a cidade. Trilha fácil a moderada de 5-6km.</div>
+              <a href="https://maps.google.com/?q=Fløibanen+Funicular,+Vetrlidsallmenningen+21,+Bergen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ Ver no mapa</a>
+              <span class="tag tag-nature">Natureza</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚌</span>
+              <span style="font-weight:500;color:#374151;">Ônibus</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>2,5 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~9 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">15h30–17h30 · Tarde</div>
+              <div class="timeline-title">KODE Museus & Torre Rosenkrantz</div>
+              <div class="timeline-desc">De volta à cidade, dois clássicos em sequência: o <strong>KODE</strong> é um dos maiores complexos de arte da Escandinávia — quatro edifícios às margens do lago com arte norueguesa, Edvard Munch, design e joias. A seguir, a <strong>Torre Rosenkrantz</strong> (séc. XIII–XVI) na Fortaleza de Bergenhus, com vistas sobre o porto e o Salão Haakon — o maior salão medieval da Noruega. Ambos ficam a menos de 10 min um do outro a pé.</div>
+              <a href="https://maps.google.com/?q=KODE+Art+Museums,+Rasmus+Meyers+allé+3,+Bergen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ KODE</a>
+              <a href="https://maps.google.com/?q=Rosenkrantz+Tower,+Bergenhus+Fortress,+Bergen" target="_blank" style="display:inline-block;margin-top:6px;margin-left:4px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ Rosenkrantz</a>
+              <span class="tag tag-culture">Cultura</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚶</span>
+              <span style="font-weight:500;color:#374151;">A pé</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>0,6 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~7 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot snack"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">17h30 · Aperitivo pré-jantar</div>
+              <div class="timeline-title">Frille og Dyvekes Vinkjeller</div>
+              <div class="timeline-desc">O bar mais antigo da Noruega: um porão de pedra do séc. XIV onde o teto baixo e as paredes de granito criam uma atmosfera impossível de replicar. Uma taça de vinho antes do jantar mais especial da viagem.</div>
+              <a href="https://maps.google.com/?q=Frille+og+Dyvekes+Vinkjeller,+Strandgaten+81,+Bergen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ Ver no mapa</a>
+              <span class="tag tag-culture">Aperitivo</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚤</span>
+              <span style="font-weight:500;color:#374151;">Barco da marina (Skolten)</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>2,8 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~10 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot dining"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">19h30 · Jantar</div>
+              <div class="timeline-title">Cornelius Seafood Restaurant</div>
+              <div class="timeline-desc">Restaurante em uma ilha no fiorde de Bergen, acessível por barco da marina (10 min). Crustáceos ao vivo — lagostim, caranguejo-real e lagosta pescados ali mesmo. Uma das experiências gastronômicas mais memoráveis da Noruega. <strong>Reserve com meses de antecedência.</strong></div>
+              <a href="https://maps.google.com/?q=Cornelius+Seafood+Restaurant,+Holbergsallmenningen+1,+Bergen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ Ver no mapa</a>
+              <span class="tag tag-dining">Jantar</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚤+🚶</span>
+              <span style="font-weight:500;color:#374151;">Barco de volta + a pé</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>3,0 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~15 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot dining"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">19h30 · Jantar</div>
+              <div class="timeline-title">Colonialen 33</div>
+              <div class="timeline-desc">Restaurante de referência em Bergen: ingredientes noruegueses sazonais, carta de vinhos natural e ambiente de bistrô charmoso. Perfeito após um dia de caminhada nas montanhas.</div>
+              <a href="https://maps.google.com/?q=Colonialen+33,+Kong+Oscars+gate+33,+Bergen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-dining">Jantar</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚶</span>
+              <span style="font-weight:500;color:#374151;">A pé</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>0,5 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~6 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">21h30+ · Pós-jantar</div>
+              <div class="timeline-title">Altona Vinbar — o bar de vinhos mais romântico de Bergen</div>
+              <div class="timeline-desc">Eleito pelos leitores do maior jornal de Bergen como o melhor lugar para um encontro romântico. Luz de velas, ambiente íntimo e uma lista de vinhos certificada pelo Wine Spectator com dois copos. Uma das adegas mais respeitadas de toda a Noruega.</div>
+              <a href="https://maps.google.com/?q=Altona+Vinbar,+Strandgaten+81,+Bergen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-culture">Noite</span>
+            </div>
+          </li>
+        </ul>`},
+  {num:12,april:16,country:"no",title:`Sognefjord — O Rei dos Fiordes`,date:`Quarta-feira, 16 de abril · Excursão de dia inteiro`,badge:`Excursão`,body:`<ul class="timeline">
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">Dia completo — "Norway in a Nutshell"</div>
+              <div class="timeline-title">Trem Bergen → Myrdal → Flåm + Fiorde Nærøyfjord</div>
+              <div class="timeline-desc">A mais famosa excursão de um dia da Noruega: trem pela Bergensbanen até Myrdal, então o mítico Flåmsbana (descida de trem por montanhas nevadas com cachoeiras), cruzeiro pelo Nærøyfjord (UNESCO) e ônibus de retorno ou trem. Memorável.</div>
+              <span class="tag tag-nature">Natureza</span>
+              <span class="tag tag-transport">Trem histórico</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot snack"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">~15h · Lanche em Flåm</div>
+              <div class="timeline-title">Åegir Bryggeri (Flåm)</div>
+              <div class="timeline-desc">Cervejaria artesanal viking em Flåm, com cervejas locais e lanches na margem do fiorde. Um cenário de conto de fadas.</div>
+              <a href="https://maps.google.com/?q=Ægir+Bryggeri,+Flåm,+Norway" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-snack">Lanche</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚂</span>
+              <span style="font-weight:500;color:#374151;">Trem Bergen + barco (retorno)</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>111 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~~3h30</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot dining"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">20h · Jantar (retorno a Bergen)</div>
+              <div class="timeline-title">To Rom & Kjøkken</div>
+              <div class="timeline-desc">Após um dia épico nos fiordes, jantar íntimo neste pequeno restaurante norueguês com apenas dois ambientes. Menu degustação com peixe fresco e carnes norueguesas. Reserva essencial.</div>
+              <a href="https://maps.google.com/?q=To+Rom+og+Kjøkken,+Nedre+Korskirkealmenning+4,+Bergen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-dining">Jantar</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚶</span>
+              <span style="font-weight:500;color:#374151;">A pé</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>0,5 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~6 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">22h+ · Pós-jantar</div>
+              <div class="timeline-title">Pingvinen — o bar favorito dos bergensenses</div>
+              <div class="timeline-desc">Quando os moradores de Bergen são perguntados sobre seu bar favorito, a resposta mais comum é Pingvinen. Um gastropub que serve pratos noruegueses clássicos até as 22h e depois se transforma num ponto de encontro descontraído de gerações diferentes. Após um dia longo e emocionante, nada mais adequado do que se sentar onde os locais se sentam.</div>
+              <a href="https://maps.google.com/?q=Pingvinen,+Vaskerelven+14,+Bergen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-culture">Noite</span>
+            </div>
+          </li>
+        </ul>`},
+  {num:13,april:17,country:"no",title:`Monte Ulriken & Despedida em Bergen`,date:`Quinta-feira, 17 de abril`,badge:`Despedida`,body:`<ul class="timeline">
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">10h–13h</div>
+              <div class="timeline-title">Teleférico Ulriksbanen + Vista 360°</div>
+              <div class="timeline-desc">O teleférico mais antigo da Noruega sobe ao Monte Ulriken (643m), o mais alto dos sete montes de Bergen. Vista de 360° sobre fiordes, ilhas e montanhas nevadas. Em abril, a neve no cume ainda é possível.</div>
+              <a href="https://maps.google.com/?q=Ulriksbanen+Cable+Car,+Haukelandsbakken+40,+Bergen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ Ver no mapa</a>
+              <span class="tag tag-nature">Natureza</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚌</span>
+              <span style="font-weight:500;color:#374151;">Ônibus (linha 2 ou 3)</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>3,2 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~12–14 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">13h–15h</div>
+              <div class="timeline-title">Compras em Bryggen & Ole Bull Plass</div>
+              <div class="timeline-desc">Última tarde para compras: lãs norueguesas (camisetas Selbu), produtos de couro, aquavit, chocolates Freia. A loja Husfliden vende artesanato norueguês tradicional.</div>
+              <span class="tag tag-culture">Compras</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot snack"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">15h30 · Lanche</div>
+              <div class="timeline-title">Bryggen Tracteursted</div>
+              <div class="timeline-desc">Dentro de um dos edifícios históricos de Bryggen, este café serve iguarias norueguesas clássicas: salmão defumado, bacalhau seco e creme de waffles. Uma despedida perfeita.</div>
+              <a href="https://maps.google.com/?q=Bryggen+Tracteursted,+Bryggen+2,+Bergen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-snack">Lanche</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚶</span>
+              <span style="font-weight:500;color:#374151;">A pé</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>0,5 km</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~6 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">17h–19h · Tarde</div>
+              <div class="timeline-title">Amundsen Bar & Whisky — aperitivo com história polar</div>
+              <div class="timeline-desc">No Grand Hotel Terminus, este bar tem uma das maiores coleções de whisky da Noruega — e foi aqui que Roald Amundsen deu sua última entrevista antes de partir para o Ártico em 1928. Um aperitivo com essa história como pano de fundo, antes do jantar de despedida no Bare Vestland.</div>
+              <a href="https://maps.google.com/?q=Bar+Amundsen,+Zander+Kaaes+gate+8,+Bergen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-culture">Passeio</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚶</span>
+              <span style="font-weight:500;color:#374151;">A pé</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>172 m</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~2 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot dining"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">19h · Jantar de despedida</div>
+              <div class="timeline-title">Bare Vestland</div>
+              <div class="timeline-desc">O jantar final: restaurante de cozinha norueguesa contemporânea com produtores exclusivamente da região de Vestland. Menu degustação com 5 cursos. Íntimo, caloroso e memorável — o encerramento perfeito da viagem.</div>
+              <a href="https://maps.google.com/?q=Bare+Vestland,+Christies+gate+3,+Bergen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-dining">Jantar</span>
+            </div>
+          </li>
+          <li class="transit-item" style="list-style:none;padding:4px 0 4px 46px;position:relative;">
+            <div style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:20px;padding:4px 14px;font-size:12px;color:#6b7280;display:inline-flex;align-items:center;gap:8px;">
+              <span>🚶</span>
+              <span style="font-weight:500;color:#374151;">A pé</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>330 m</span>
+              <span style="color:#9ca3af;">·</span>
+              <span>~4 min</span>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-time">21h30+ · Última noite</div>
+              <div class="timeline-title">Passeio noturno pelo porto & Speilbaren</div>
+              <div class="timeline-desc">Com o sol já posto (após as 21h em Bergen), uma última caminhada ao longo do porto de Vågen com as fachadas de Bryggen refletindo nas águas escuras — a imagem noturna que fecha a viagem. Encerrem no Speilbaren, wine bar exclusivo com uma das melhores adegas de Bergen, para brindar a tudo o que viram.</div>
+              <a href="https://maps.google.com/?q=Speilbaren,+Torget+2,+Bergen" target="_blank" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:2px 8px;">🗺️ 📍 Ver no mapa</a>
+              <span class="tag tag-nature">Noite</span>
+            </div>
+          </li>
+        </ul>`}
+];
+
+// ── CONFIG ────────────────────────────────────────────────────────────────────
+const COUNTRY_META = {
+  dk:{ flag:'🇩🇰', name:'Dinamarca', sub:'Copenhague · 5 a 9 de abril · 5 dias', cls:'dk',
+       hotel:'Hotel Kong Arthur', hotelSub:'Boutique 4★ às margens do lago Sortedam, 5 min do metrô Nørreport. Atmosfera dinamarquesa autêntica, café da manhã incluído.',
+       hotelMap:'https://maps.google.com/?q=Hotel+Kong+Arthur,+Nørre+Søgade+11,+Copenhagen',
+       hotelAlt:'✦ Alt: Scandic Nørreport — mesmo bairro, mais moderno, ótimo custo-benefício',
+       note:'🚂 Chegada de trem de Colônia em 5/4 às 22h30 — direto do aeroporto via Metrô M2'},
+  se:{ flag:'🇸🇪', name:'Suécia', sub:'Estocolmo · 10 a 13 de abril · 4 noites', cls:'se',
+       hotel:'Hotel Skeppsholmen', hotelSub:'Design 4★ em ilha histórica entre Gamla Stan e Djurgården. A 1 min a pé do Moderna Museet. Vistas do estreito.',
+       hotelMap:'https://maps.google.com/?q=Hotel+Skeppsholmen,+Gröna+gången+1,+Stockholm',
+       hotelAlt:'✦ Alt: Miss Clara by Nobis — art nouveau no centro, próximo à estação central',
+       note:'🚂 Saída de Copenhague manhã 10/4 (ex: 8h) → Estocolmo ~14h via SJ X2000'},
+  no:{ flag:'🇳🇴', name:'Noruega', sub:'Bergen · 14 a 17 de abril · 4 noites', cls:'no',
+       hotel:'Home Hotel Havnekontoret', hotelSub:'Boutique 4★ num edifício neoclássico de 1920, Patrimônio UNESCO. No coração do bairro Bryggen, vistas do porto.',
+       hotelMap:'https://maps.google.com/?q=Home+Hotel+Havnekontoret,+Slottsgaten+1,+Bergen',
+       hotelAlt:'✦ Alt: Zander K Hotel Bergen — design contemporâneo, próximo ao KODE',
+       note:'✈️ Voo Estocolmo (ARN) → Bergen (BGO): ~1h · SAS ou Norwegian · reserve com antecedência'}
+};
+
+// ── STATE ─────────────────────────────────────────────────────────────────────
+let cur = 'home';
+let selDay = null;
+
+// ── NAVIGATION ────────────────────────────────────────────────────────────────
+function go(screen) {
+  // Build screen if empty
+  if (screen !== 'home' && screen !== 'day') buildScreen(screen);
+
+  const prev = document.getElementById('s-' + cur) || document.getElementById('s-home');
+  const next = screen === 'home' ? document.getElementById('s-home')
+                                 : document.getElementById('s-' + screen);
+  if (!next || next === prev) return;
+
+  prev.classList.remove('active');
+  if (cur !== 'home') prev.classList.add('slide-out');
+  setTimeout(() => { if (cur !== 'home') prev.classList.remove('slide-out'); }, 240);
+
+  next.classList.add('active','slide-in');
+  setTimeout(() => next.classList.remove('slide-in'), 300);
+
+  // Scroll to top
+  next.scrollTo(0, 0);
+
+  cur = screen;
+
+  // Nav visibility
+  const bnav = document.getElementById('bnav');
+  if (screen === 'home') {
+    bnav.classList.remove('show');
+  } else {
+    bnav.classList.add('show');
+  }
+
+  // Update active nav item
+  document.querySelectorAll('.ni').forEach(b => {
+    b.classList.toggle('on', b.dataset.s === screen);
+  });
+}
+
+function goHome() {
+  go('home');
+  // manually swap home screen
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('s-home').classList.add('active');
+  document.getElementById('bnav').classList.remove('show');
+  cur = 'home';
+}
+
+function goDay(dayNum) {
+  const d = DAYS.find(x => x.num === dayNum);
+  if (!d) return;
+  selDay = d;
+
+  const sc = document.getElementById('s-day');
+  const countryColor = d.country === 'dk' ? '#701515, #c0392b'
+                     : d.country === 'se' ? '#0c3d5e, #1a6ba0'
+                     : '#162e1f, #2d5a3d';
+
+  sc.innerHTML = `
+    <div class="topbar">
+      <button class="topbar-back" onclick="go('cal')">←</button>
+      <div class="topbar-title">Dia ${String(d.num).padStart(2,'0')}</div>
+      <button class="hbtn" onclick="openModal('transport')"><span class="hbtn-i">✈️</span><span class="hbtn-l">Transporte</span></button>
+      <button class="hbtn" onclick="openModal('budget')"><span class="hbtn-i">💰</span><span class="hbtn-l">Orçamento</span></button>
+    </div>
+    <div class="dv-hero" style="background:linear-gradient(135deg,${countryColor})">
+      <div class="dv-bignum">${String(d.num).padStart(2,'0')}</div>
+      <div class="dv-badge">${d.badge}</div>
+      <div class="dv-title">${d.title}</div>
+      <div class="dv-date">${d.date}</div>
+    </div>
+    <div class="dv-body">${d.body}</div>`;
+
+  // nav: highlight cal
+  document.querySelectorAll('.ni').forEach(b => b.classList.toggle('on', b.dataset.s === 'day'));
+
+  const prev = document.querySelector('.screen.active');
+  if (prev) { prev.classList.remove('active'); }
+  sc.classList.add('active','slide-in');
+  setTimeout(() => sc.classList.remove('slide-in'), 300);
+  sc.scrollTo(0,0);
+  document.getElementById('bnav').classList.add('show');
+  // keep cal highlighted when in day view
+  document.querySelectorAll('.ni').forEach(b => b.classList.toggle('on', b.dataset.s === 'cal'));
+  cur = 'day';
+}
+
+// ── SCREEN BUILDER ────────────────────────────────────────────────────────────
+function buildScreen(screen) {
+  const el = document.getElementById('s-' + screen);
+  if (el.dataset.built) return; // already built
+  el.dataset.built = '1';
+
+  if (screen === 'cal') { buildCal(el); return; }
+
+  const filter = screen === 'all' ? null : screen;
+  const days = filter ? DAYS.filter(d => d.country === filter) : DAYS;
+
+  const bannerCls = filter || 'all';
+  let bannerHtml = '';
+
+  if (filter) {
+    const m = COUNTRY_META[filter];
+    bannerHtml = `
+      <div class="cbanner ${m.cls}">
+        <div class="cb-flag">${m.flag}</div>
+        <div class="cb-name">${m.name}</div>
+        <div class="cb-sub">${m.sub}</div>
+      </div>
+      <div class="hcard">
+        <div class="hcard-lbl">🏨 Hospedagem recomendada</div>
+        <h3>${m.hotel}</h3>
+        <a href="${m.hotelMap}" target="_blank">🗺️ Ver no Google Maps</a>
+        <p>${m.hotelSub}</p>
+        <div class="hcard-alt">${m.hotelAlt}</div>
+      </div>
+      <div style="background:rgba(26,107,160,.08);border:1px solid rgba(26,107,160,.18);border-radius:10px;padding:10px 13px;margin-bottom:14px;font-size:11.5px;color:var(--slate)">${m.note}</div>`;
+  } else {
+    bannerHtml = `
+      <div class="cbanner all">
+        <div class="cb-flag">🇩🇰 🇸🇪 🇳🇴</div>
+        <div class="cb-name">Programação Completa</div>
+        <div class="cb-sub">5 – 18 de abril · 13 dias · 3 países</div>
+      </div>`;
+  }
+
+  const title = filter ? COUNTRY_META[filter].name : 'Programação Completa';
+
+  const dayCardsHtml = days.map(d => `
+    <div class="dcard" id="dc-${d.num}">
+      <div class="dh" onclick="toggleDay(${d.num})">
+        <div class="dnum">${String(d.april).padStart(2,'0')}/04</div>
+        <div class="dinfo">
+          <h4>${d.title}</h4>
+          <span>${d.date}</span>
+        </div>
+        <div class="dbadge">${d.badge}</div>
+        <div class="dchev">▾</div>
+      </div>
+      <div class="dbody">${d.body}</div>
+    </div>`).join('');
+
+  el.innerHTML = `
+    <div class="topbar">
+      <button class="topbar-back" onclick="goHome()">←</button>
+      <div class="topbar-title">${title}</div>
+      <button class="hbtn" onclick="openModal('transport')"><span class="hbtn-i">✈️</span><span class="hbtn-l">Transporte</span></button>
+      <button class="hbtn" onclick="openModal('budget')"><span class="hbtn-i">💰</span><span class="hbtn-l">Orçamento</span></button>
+    </div>
+    <div class="pg-content">
+      ${bannerHtml}
+      ${dayCardsHtml}
+    </div>`;
+}
+
+function toggleDay(num) {
+  const card = document.getElementById('dc-' + num);
+  if (!card) return;
+  const wasOpen = card.classList.contains('open');
+  card.classList.toggle('open', !wasOpen);
+}
+
+// ── CALENDAR ─────────────────────────────────────────────────────────────────
+function buildCal(el) {
+  const tripMap = {};
+  DAYS.forEach(d => { tripMap[d.april] = d; });
+
+  // April 2026 starts on Wednesday (day 3, 0=Sun)
+  const startDow = 3; // Wednesday
+  const daysInMonth = 30;
+
+  let cellsHtml = '';
+  // Empty cells before April 1
+  for (let i = 0; i < startDow; i++) {
+    cellsHtml += '<div class="cday empty"></div>';
+  }
+  for (let day = 1; day <= daysInMonth; day++) {
+    const td = tripMap[day];
+    let cls = 'cday trip';
+    let dot = '';
+    if (td) {
+      cls += ' ' + td.country;
+      dot = '<div class="cday-d"></div>';
+    } else {
+      cls = 'cday';
+    }
+    cellsHtml += `<div class="${cls}" onclick="selectCalDay(${day})" id="cd-${day}">
+      <div class="cday-n">${day}</div>${dot}
+    </div>`;
+  }
+
+  el.innerHTML = `
+    <div class="topbar">
+      <button class="topbar-back" onclick="goHome()">←</button>
+      <div class="topbar-title"><em>Calendário</em> Abril 2026</div>
+      <button class="hbtn" onclick="openModal('transport')"><span class="hbtn-i">✈️</span><span class="hbtn-l">Transporte</span></button>
+      <button class="hbtn" onclick="openModal('budget')"><span class="hbtn-i">💰</span><span class="hbtn-l">Orçamento</span></button>
+    </div>
+    <div class="cal-wrap">
+      <div class="cal-title">Abril 2026</div>
+      <div class="cal-hint">Toque em um dia da viagem para ver o roteiro</div>
+      <div class="cal-legend">
+        <div class="cl-item"><div class="cl-dot" style="background:#c0392b"></div>Dinamarca</div>
+        <div class="cl-item"><div class="cl-dot" style="background:var(--seb)"></div>Suécia</div>
+        <div class="cl-item"><div class="cl-dot" style="background:var(--nog)"></div>Noruega</div>
+      </div>
+      <div class="cal-month">Abril · 2026</div>
+      <div class="wdays">
+        <div class="wd">Dom</div><div class="wd">Seg</div><div class="wd">Ter</div>
+        <div class="wd">Qua</div><div class="wd">Qui</div><div class="wd">Sex</div>
+        <div class="wd">Sáb</div>
+      </div>
+      <div class="cgrid">${cellsHtml}</div>
+      <div id="cal-preview"></div>
+    </div>`;
+}
+
+function selectCalDay(day) {
+  const tripMap = {};
+  DAYS.forEach(d => { tripMap[d.april] = d; });
+  const d = tripMap[day];
+  if (!d) return;
+
+  // Deselect previous
+  document.querySelectorAll('.cday.sel').forEach(c => c.classList.remove('sel'));
+  const cell = document.getElementById('cd-' + day);
+  if (cell) cell.classList.add('sel');
+
+  const preview = document.getElementById('cal-preview');
+  if (!preview) return;
+
+  preview.innerHTML = `
+    <div class="cal-preview">
+      <div class="cp-day">Dia ${String(d.num).padStart(2,'0')} de 13</div>
+      <div class="cp-title">${d.title}</div>
+      <div class="cp-date">${d.date}</div>
+      <button class="cp-btn" onclick="goDay(${d.num})">Ver programação completa →</button>
+    </div>`;
+
+  // Smooth scroll to preview
+  setTimeout(() => preview.scrollIntoView({behavior:'smooth', block:'nearest'}), 50);
+}
+
+// ── MODALS ────────────────────────────────────────────────────────────────────
+function openModal(type) {
+  document.getElementById('m-' + type).classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(type) {
+  document.getElementById('m-' + type).classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+// Close on Escape
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.overlay.show').forEach(o => o.classList.remove('show'));
+    document.body.style.overflow = '';
+  }
+});
+</script>
+</body>
+</html>
